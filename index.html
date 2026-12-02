@@ -275,6 +275,9 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin
 .dd.open .drop{opacity:1;visibility:visible;transform:none}
 .drop h4{grid-column:span 1;margin:4px 10px 6px;font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
 .drop .col{display:flex;flex-direction:column;gap:2px;min-width:0}
+.drop .dm-item{all:unset;cursor:pointer;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;padding:10px;border-radius:10px;transition:background .2s;margin-top:4px;border:1px solid rgba(242,165,31,.3)}
+.drop .dm-item:hover,.drop .dm-item:focus-visible{background:rgba(242,165,31,.08)}
+.nw{font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#120c02;background:var(--gold);border-radius:20px;padding:2px 7px;margin-left:6px;vertical-align:2px}
 .drop button{all:unset;cursor:pointer;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;padding:10px;border-radius:10px;transition:background .2s}
 .drop button:hover,.drop button:focus-visible{background:rgba(255,255,255,.06)}
 .drop button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
@@ -285,6 +288,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin
 .nav .cta:hover{background:var(--gold-2);color:#140c00}
 .burger{all:unset;cursor:pointer;display:none;width:42px;height:42px;border-radius:10px;border:1px solid var(--line);place-items:center;background:rgba(10,13,21,.6)}
 .burger span{display:block;width:18px;height:2px;background:#fff;box-shadow:0 6px 0 #fff,0 -6px 0 #fff}
+@media(min-width:901px) and (max-width:1180px){.nav-dm .nw{display:none}.nav>a,.nav>.dd>button{padding:9px 10px}}
 @media(max-width:900px){
   .nav{position:fixed;inset:0;padding:calc(env(safe-area-inset-top,0px) + 76px) max(20px,env(safe-area-inset-right,0px)) 30px max(20px,env(safe-area-inset-left,0px));flex-direction:column;align-items:stretch;gap:4px;background:#04050a;overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;z-index:-1}
   .topbar.menu-open .nav{opacity:1;visibility:visible}
@@ -408,12 +412,14 @@ body.sheet-open .sheet{transform:none}body.sheet-open .sheet-bg{opacity:1;visibi
         <div class="col"><h4>Formazione e progetti</h4>
           <button type="button" data-s="corsi"><span class="pn">P4</span><span class="tx"><b>Corsi e formazione</b><small>Fisco, impresa e mercati</small></span></button>
           <button type="button" data-s="human-os"><span class="pn">P5</span><span class="tx"><b>Human OS</b><small>Test psicoattitudinale per imprenditori</small></span></button>
-          <button type="button" data-s="libri"><span class="pn">P7</span><span class="tx"><b>Libri</b><small>Intelligenza Fiscale in omaggio</small></span></button>
+          <button type="button" data-s="libri"><span class="pn">P7</span><span class="tx"><b>Libri</b><small>Tre libri, Intelligenza Fiscale in omaggio</small></span></button>
+          <a class="dm-item" href="/doppio-motore"><span class="pn">DM</span><span class="tx"><b>Doppio Motore <i class="nw">Nuovo</i></b><small>Il libro, il simulatore di detassazione e le risorse</small></span></a>
           <button type="button" data-s="elevate"><span class="pn">P8</span><span class="tx"><b>Elevate</b><small>L'evento che cambia il modo di fare impresa</small></span></button>
         </div>
       </div>
     </div>
     <a href="#" data-floor="0">La torre</a>
+    <a href="/doppio-motore" class="nav-dm">Doppio Motore <i class="nw">Nuovo</i></a>
     <a href="#contatti" id="nav-contatti">Contatti</a>
     <a href="#contatti" class="cta" id="nav-cta">Prenota una consulenza</a>
   </nav>
